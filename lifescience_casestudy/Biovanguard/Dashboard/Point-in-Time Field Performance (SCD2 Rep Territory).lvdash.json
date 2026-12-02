@@ -1,0 +1,3726 @@
+{
+  "datasets": [
+    {
+      "name": "channel",
+      "displayName": "Channel Performance (Gold Fact)",
+      "config": {
+        "source": "lifescience_casestudy.gold.fact_daily_commercial_sales",
+        "measures": [
+          {
+            "name": "Total_TRx",
+            "expr": "SUM(TRx_Count)",
+            "displayName": "TRx"
+          },
+          {
+            "name": "Total_NRx",
+            "expr": "SUM(NRx_Count)",
+            "displayName": "NRx"
+          },
+          {
+            "name": "Total_Units_Dispensed",
+            "expr": "SUM(Units_Dispensed)",
+            "displayName": "Units Dispensed"
+          },
+          {
+            "name": "Gross_Sales",
+            "expr": "SUM(Gross_Sales_Amount)",
+            "displayName": "Gross Sales",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "Rebate_Amount",
+            "expr": "SUM(Rebate_Amount)",
+            "displayName": "Rebates",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "Net_Sales",
+            "expr": "SUM(Net_Sales_Amount)",
+            "displayName": "Net Sales",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "Daily_Records",
+            "expr": "COUNT(1)",
+            "displayName": "Daily Transaction Records"
+          }
+        ],
+        "version": "1.1",
+        "dimensions": [
+          {
+            "name": "Channel_Type",
+            "expr": "Channel_Type",
+            "displayName": "Channel"
+          },
+          {
+            "name": "Calendar_Date",
+            "expr": "dd.Calendar_Date",
+            "displayName": "Calendar Date"
+          }
+        ],
+        "joins": [
+          {
+            "name": "dd",
+            "source": "lifescience_casestudy.gold.dim_date",
+            "on": "source.Date_Key = dd.Date_Key",
+            "cardinality": "many_to_one"
+          }
+        ]
+      }
+    },
+    {
+      "name": "daily_trend",
+      "displayName": "Sales Trend (Gold Fact + Date)",
+      "config": {
+        "source": "lifescience_casestudy.gold.fact_daily_commercial_sales",
+        "measures": [
+          {
+            "name": "TRx",
+            "expr": "SUM(TRx_Count)",
+            "displayName": "TRx"
+          },
+          {
+            "name": "NRx",
+            "expr": "SUM(NRx_Count)",
+            "displayName": "NRx"
+          },
+          {
+            "name": "Units_Dispensed",
+            "expr": "SUM(Units_Dispensed)",
+            "displayName": "Units Dispensed"
+          },
+          {
+            "name": "Gross_Sales",
+            "expr": "SUM(Gross_Sales_Amount)",
+            "displayName": "Gross Sales",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "Rebate_Amount",
+            "expr": "SUM(Rebate_Amount)",
+            "displayName": "Rebates",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "Net_Sales",
+            "expr": "SUM(Net_Sales_Amount)",
+            "displayName": "Net Sales",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          }
+        ],
+        "version": "1.1",
+        "dimensions": [
+          {
+            "name": "Calendar_Date",
+            "expr": "dd.Calendar_Date",
+            "displayName": "Calendar Date"
+          },
+          {
+            "name": "Sales_Month",
+            "expr": "DATE_TRUNC('MONTH', dd.Calendar_Date)",
+            "displayName": "Sales Month"
+          }
+        ],
+        "joins": [
+          {
+            "name": "dd",
+            "source": "lifescience_casestudy.gold.dim_date",
+            "on": "source.Date_Key = dd.Date_Key",
+            "cardinality": "many_to_one"
+          }
+        ]
+      }
+    },
+    {
+      "name": "kpi",
+      "displayName": "Executive KPIs (Gold Fact)",
+      "config": {
+        "source": "lifescience_casestudy.gold.fact_daily_commercial_sales",
+        "measures": [
+          {
+            "name": "Total_TRx",
+            "expr": "SUM(TRx_Count)",
+            "displayName": "Total TRx"
+          },
+          {
+            "name": "Total_NRx",
+            "expr": "SUM(NRx_Count)",
+            "displayName": "Total NRx"
+          },
+          {
+            "name": "Total_Units_Dispensed",
+            "expr": "SUM(Units_Dispensed)",
+            "displayName": "Total Units Dispensed"
+          },
+          {
+            "name": "Total_Gross_Sales",
+            "expr": "SUM(Gross_Sales_Amount)",
+            "displayName": "Total Gross Sales",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "Total_Rebates",
+            "expr": "SUM(Rebate_Amount)",
+            "displayName": "Total Rebates",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "Total_Net_Sales",
+            "expr": "SUM(Net_Sales_Amount)",
+            "displayName": "Total Net Sales",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "Fact_Records",
+            "expr": "COUNT(1)",
+            "displayName": "Fact Records"
+          }
+        ],
+        "version": "1.1",
+        "dimensions": [
+          {
+            "name": "Calendar_Date",
+            "expr": "dd.Calendar_Date",
+            "displayName": "Calendar Date"
+          }
+        ],
+        "joins": [
+          {
+            "name": "dd",
+            "source": "lifescience_casestudy.gold.dim_date",
+            "on": "source.Date_Key = dd.Date_Key",
+            "cardinality": "many_to_one"
+          }
+        ]
+      }
+    },
+    {
+      "name": "product",
+      "displayName": "Product Performance (Gold Fact + Product)",
+      "config": {
+        "source": "lifescience_casestudy.gold.fact_daily_commercial_sales",
+        "measures": [
+          {
+            "name": "Total_TRx",
+            "expr": "SUM(TRx_Count)",
+            "displayName": "TRx"
+          },
+          {
+            "name": "Total_NRx",
+            "expr": "SUM(NRx_Count)",
+            "displayName": "NRx"
+          },
+          {
+            "name": "Total_Units_Dispensed",
+            "expr": "SUM(Units_Dispensed)",
+            "displayName": "Units Dispensed"
+          },
+          {
+            "name": "Gross_Sales",
+            "expr": "SUM(Gross_Sales_Amount)",
+            "displayName": "Gross Sales",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "Rebate_Amount",
+            "expr": "SUM(Rebate_Amount)",
+            "displayName": "Rebates",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "Net_Sales",
+            "expr": "SUM(Net_Sales_Amount)",
+            "displayName": "Net Sales",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "Net_Contribution_Pct",
+            "expr": "MEASURE(Net_Sales) / ANY_VALUE(Global_Net_Sales)",
+            "displayName": "Net Sales Contribution %",
+            "format": {
+              "type": "percentage",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          }
+        ],
+        "version": "1.1",
+        "dimensions": [
+          {
+            "name": "Product_Label",
+            "expr": "CONCAT(dp.Brand_Name, ' ', dp.Strength)",
+            "displayName": "Product"
+          },
+          {
+            "name": "Brand_Name",
+            "expr": "dp.Brand_Name",
+            "displayName": "Brand"
+          },
+          {
+            "name": "Strength",
+            "expr": "dp.Strength"
+          },
+          {
+            "name": "Dosage_Form",
+            "expr": "dp.Dosage_Form"
+          },
+          {
+            "name": "Therapeutic_Class",
+            "expr": "dp.Therapeutic_Class"
+          },
+          {
+            "name": "Calendar_Date",
+            "expr": "dd.Calendar_Date",
+            "displayName": "Calendar Date"
+          },
+          {
+            "name": "Global_Net_Sales",
+            "expr": "SUM(Net_Sales_Amount) OVER ()",
+            "displayName": "Global Net Sales"
+          }
+        ],
+        "joins": [
+          {
+            "name": "dp",
+            "source": "lifescience_casestudy.gold.dim_product",
+            "on": "source.Product_Key = dp.Product_Key",
+            "cardinality": "many_to_one"
+          },
+          {
+            "name": "dd",
+            "source": "lifescience_casestudy.gold.dim_date",
+            "on": "source.Date_Key = dd.Date_Key",
+            "cardinality": "many_to_one"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hcp",
+      "displayName": "HCP Performance (Gold Fact + HCP + HCO)",
+      "config": {
+        "source": "lifescience_casestudy.gold.fact_daily_commercial_sales",
+        "measures": [
+          {
+            "name": "Total_TRx",
+            "expr": "SUM(TRx_Count)",
+            "displayName": "TRx"
+          },
+          {
+            "name": "Total_NRx",
+            "expr": "SUM(NRx_Count)",
+            "displayName": "NRx"
+          },
+          {
+            "name": "Total_Units_Dispensed",
+            "expr": "SUM(Units_Dispensed)",
+            "displayName": "Units Dispensed"
+          },
+          {
+            "name": "Gross_Sales",
+            "expr": "SUM(Gross_Sales_Amount)",
+            "displayName": "Gross Sales",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "Rebate_Amount",
+            "expr": "SUM(Rebate_Amount)",
+            "displayName": "Rebates",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "Net_Sales",
+            "expr": "SUM(Net_Sales_Amount)",
+            "displayName": "Net Sales",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          }
+        ],
+        "version": "1.1",
+        "dimensions": [
+          {
+            "name": "HCP_Name",
+            "expr": "CONCAT(dh.First_Name, ' ', dh.Last_Name)",
+            "displayName": "HCP"
+          },
+          {
+            "name": "Specialty",
+            "expr": "dh.Specialty"
+          },
+          {
+            "name": "Facility_Name",
+            "expr": "dho.Facility_Name"
+          },
+          {
+            "name": "Facility_Type",
+            "expr": "dho.Facility_Type"
+          },
+          {
+            "name": "State",
+            "expr": "dho.State"
+          },
+          {
+            "name": "Calendar_Date",
+            "expr": "dd.Calendar_Date",
+            "displayName": "Calendar Date"
+          }
+        ],
+        "joins": [
+          {
+            "name": "dh",
+            "source": "lifescience_casestudy.gold.dim_hcp",
+            "on": "source.HCP_Key = dh.HCP_Key",
+            "cardinality": "many_to_one"
+          },
+          {
+            "name": "dho",
+            "source": "lifescience_casestudy.gold.dim_hco",
+            "on": "source.HCO_Key = dho.HCO_Key",
+            "cardinality": "many_to_one"
+          },
+          {
+            "name": "dd",
+            "source": "lifescience_casestudy.gold.dim_date",
+            "on": "source.Date_Key = dd.Date_Key",
+            "cardinality": "many_to_one"
+          }
+        ]
+      }
+    },
+    {
+      "name": "assign_history",
+      "displayName": "Rep Assignment History (SCD2)",
+      "config": {
+        "version": "1.1",
+        "source": "lifescience_casestudy.gold.vw_historical_rep_assignments",
+        "dimensions": [
+          {
+            "name": "Rep_Employee_ID",
+            "expr": "Rep_Employee_ID"
+          },
+          {
+            "name": "Rep_Name",
+            "expr": "Rep_Name"
+          },
+          {
+            "name": "Territory_Code",
+            "expr": "Territory_Code"
+          },
+          {
+            "name": "Region",
+            "expr": "Region"
+          },
+          {
+            "name": "Role",
+            "expr": "Role"
+          },
+          {
+            "name": "Effective_Start_Date",
+            "expr": "Effective_Start_Date"
+          },
+          {
+            "name": "Effective_End_Date",
+            "expr": "Effective_End_Date"
+          },
+          {
+            "name": "Is_Current_Flag",
+            "expr": "Is_Current_Flag"
+          }
+        ]
+      }
+    },
+    {
+      "name": "active_reps",
+      "displayName": "Active Sales Reps (Current SCD2 Versions)",
+      "config": {
+        "version": "1.1",
+        "source": "lifescience_casestudy.gold.dim_sales_rep",
+        "filter": "Is_Current_Flag = 'Y'",
+        "measures": [
+          {
+            "name": "Active_Reps",
+            "expr": "COUNT(DISTINCT Rep_Employee_ID)",
+            "displayName": "Active Sales Reps"
+          }
+        ]
+      }
+    },
+    {
+      "name": "quality",
+      "displayName": "Gold Data Quality Checks",
+      "config": {
+        "version": "1.1",
+        "source": "lifescience_casestudy.gold.vw_pipeline_validation",
+        "dimensions": [
+          {
+            "name": "Check_Name",
+            "expr": "Check_Name",
+            "displayName": "Check"
+          },
+          {
+            "name": "Check_Value",
+            "expr": "Check_Value",
+            "displayName": "Result"
+          }
+        ]
+      }
+    },
+    {
+      "name": "rep",
+      "displayName": "Rep & Territory Performance (Gold Fact + Rep SCD2)",
+      "config": {
+        "source": "lifescience_casestudy.gold.fact_daily_commercial_sales",
+        "measures": [
+          {
+            "name": "Total_TRx",
+            "expr": "SUM(TRx_Count)",
+            "displayName": "TRx"
+          },
+          {
+            "name": "Total_NRx",
+            "expr": "SUM(NRx_Count)",
+            "displayName": "NRx"
+          },
+          {
+            "name": "Total_Units_Dispensed",
+            "expr": "SUM(Units_Dispensed)",
+            "displayName": "Units Dispensed"
+          },
+          {
+            "name": "Gross_Sales",
+            "expr": "SUM(Gross_Sales_Amount)",
+            "displayName": "Gross Sales",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "Rebate_Amount",
+            "expr": "SUM(Rebate_Amount)",
+            "displayName": "Rebates",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "Net_Sales",
+            "expr": "SUM(Net_Sales_Amount)",
+            "displayName": "Net Sales",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          }
+        ],
+        "version": "1.1",
+        "dimensions": [
+          {
+            "name": "Rep_Name",
+            "expr": "r.Rep_Name"
+          },
+          {
+            "name": "Rep_Employee_ID",
+            "expr": "r.Rep_Employee_ID"
+          },
+          {
+            "name": "Territory_Code",
+            "expr": "r.Territory_Code"
+          },
+          {
+            "name": "Region",
+            "expr": "r.Region"
+          },
+          {
+            "name": "Is_Current_Flag",
+            "expr": "r.Is_Current_Flag"
+          },
+          {
+            "name": "Effective_Start_Date",
+            "expr": "r.Effective_Start_Date"
+          },
+          {
+            "name": "Calendar_Date",
+            "expr": "dd.Calendar_Date",
+            "displayName": "Calendar Date"
+          }
+        ],
+        "joins": [
+          {
+            "name": "r",
+            "source": "lifescience_casestudy.gold.dim_sales_rep",
+            "on": "source.Rep_Key = r.Rep_Key",
+            "cardinality": "many_to_one"
+          },
+          {
+            "name": "dd",
+            "source": "lifescience_casestudy.gold.dim_date",
+            "on": "source.Date_Key = dd.Date_Key",
+            "cardinality": "many_to_one"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hco",
+      "displayName": "HCO Performance (Gold Fact + HCO)",
+      "config": {
+        "source": "lifescience_casestudy.gold.fact_daily_commercial_sales",
+        "measures": [
+          {
+            "name": "Total_TRx",
+            "expr": "SUM(TRx_Count)",
+            "displayName": "TRx"
+          },
+          {
+            "name": "Total_NRx",
+            "expr": "SUM(NRx_Count)",
+            "displayName": "NRx"
+          },
+          {
+            "name": "Total_Units_Dispensed",
+            "expr": "SUM(Units_Dispensed)",
+            "displayName": "Units Dispensed"
+          },
+          {
+            "name": "Gross_Sales",
+            "expr": "SUM(Gross_Sales_Amount)",
+            "displayName": "Gross Sales",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "Rebate_Amount",
+            "expr": "SUM(Rebate_Amount)",
+            "displayName": "Rebates",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "Net_Sales",
+            "expr": "SUM(Net_Sales_Amount)",
+            "displayName": "Net Sales",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          }
+        ],
+        "version": "1.1",
+        "dimensions": [
+          {
+            "name": "Facility_Name",
+            "expr": "dho.Facility_Name"
+          },
+          {
+            "name": "Facility_Type",
+            "expr": "dho.Facility_Type"
+          },
+          {
+            "name": "City",
+            "expr": "dho.City"
+          },
+          {
+            "name": "State",
+            "expr": "dho.State"
+          },
+          {
+            "name": "Calendar_Date",
+            "expr": "dd.Calendar_Date",
+            "displayName": "Calendar Date"
+          }
+        ],
+        "joins": [
+          {
+            "name": "dho",
+            "source": "lifescience_casestudy.gold.dim_hco",
+            "on": "source.HCO_Key = dho.HCO_Key",
+            "cardinality": "many_to_one"
+          },
+          {
+            "name": "dd",
+            "source": "lifescience_casestudy.gold.dim_date",
+            "on": "source.Date_Key = dd.Date_Key",
+            "cardinality": "many_to_one"
+          }
+        ]
+      }
+    },
+    {
+      "name": "rep_change",
+      "displayName": "Territory Reassignment (Before vs After May 15)",
+      "config": {
+        "source": "SELECT f.*, r.Rep_Name, r.Rep_Employee_ID, r.Region, r.Territory_Code,\n       CASE WHEN r.Effective_Start_Date = DATE'2026-05-15' THEN 'After May 15' ELSE 'Before May 15' END AS Assignment_Period\nFROM lifescience_casestudy.gold.fact_daily_commercial_sales f\nJOIN lifescience_casestudy.gold.dim_sales_rep r ON f.Rep_Key = r.Rep_Key",
+        "measures": [
+          {
+            "name": "Total_TRx",
+            "expr": "SUM(TRx_Count)",
+            "displayName": "TRx"
+          },
+          {
+            "name": "Net_Sales",
+            "expr": "SUM(Net_Sales_Amount)",
+            "displayName": "Net Sales",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          }
+        ],
+        "version": "1.1",
+        "dimensions": [
+          {
+            "name": "Rep_Name",
+            "expr": "Rep_Name"
+          },
+          {
+            "name": "Assignment_Period",
+            "expr": "Assignment_Period"
+          },
+          {
+            "name": "Region",
+            "expr": "Region"
+          },
+          {
+            "name": "Territory_Code",
+            "expr": "Territory_Code"
+          },
+          {
+            "name": "Calendar_Date",
+            "expr": "dd.Calendar_Date",
+            "displayName": "Calendar Date"
+          }
+        ],
+        "joins": [
+          {
+            "name": "dd",
+            "source": "lifescience_casestudy.gold.dim_date",
+            "on": "source.Date_Key = dd.Date_Key",
+            "cardinality": "many_to_one"
+          }
+        ]
+      }
+    },
+    {
+      "name": "rep_pit",
+      "displayName": "Point-in-Time Rep Attribution (Gold Fact + Rep SCD2)",
+      "config": {
+        "source": "lifescience_casestudy.gold.fact_daily_commercial_sales",
+        "measures": [
+          {
+            "name": "Total_TRx",
+            "expr": "SUM(TRx_Count)",
+            "displayName": "TRx"
+          },
+          {
+            "name": "Total_NRx",
+            "expr": "SUM(NRx_Count)",
+            "displayName": "NRx"
+          },
+          {
+            "name": "Total_Units_Dispensed",
+            "expr": "SUM(Units_Dispensed)",
+            "displayName": "Units Dispensed"
+          },
+          {
+            "name": "Gross_Sales",
+            "expr": "SUM(Gross_Sales_Amount)",
+            "displayName": "Gross Sales",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "Rebate_Amount",
+            "expr": "SUM(Rebate_Amount)",
+            "displayName": "Rebates",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "Net_Sales",
+            "expr": "SUM(Net_Sales_Amount)",
+            "displayName": "Net Sales",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          }
+        ],
+        "version": "1.1",
+        "dimensions": [
+          {
+            "name": "Rep_Name",
+            "expr": "r.Rep_Name",
+            "displayName": "Sales Rep"
+          },
+          {
+            "name": "Rep_Employee_ID",
+            "expr": "r.Rep_Employee_ID"
+          },
+          {
+            "name": "Region",
+            "expr": "r.Region"
+          },
+          {
+            "name": "Territory_Code",
+            "expr": "r.Territory_Code"
+          },
+          {
+            "name": "Assignment_Period",
+            "expr": "CASE WHEN r.Effective_Start_Date = DATE'2026-05-15' THEN 'After May 15' ELSE 'Before May 15' END",
+            "displayName": "Assignment Period",
+            "comment": "Point-in-time bucket: the rep version that owned the account when the sale occurred"
+          },
+          {
+            "name": "Calendar_Date",
+            "expr": "dd.Calendar_Date",
+            "displayName": "Calendar Date"
+          }
+        ],
+        "joins": [
+          {
+            "name": "r",
+            "source": "lifescience_casestudy.gold.dim_sales_rep",
+            "on": "source.Rep_Key = r.Rep_Key",
+            "cardinality": "many_to_one"
+          },
+          {
+            "name": "dd",
+            "source": "lifescience_casestudy.gold.dim_date",
+            "on": "source.Date_Key = dd.Date_Key",
+            "cardinality": "many_to_one"
+          }
+        ]
+      }
+    }
+  ],
+  "pages": [
+    {
+      "name": "1a9b35e5",
+      "displayName": "Executive Overview",
+      "layout": [
+        {
+          "widget": {
+            "name": "kpi_trx",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "kpi",
+                  "fields": [
+                    {
+                      "name": "measure(Total_TRx)",
+                      "expression": "MEASURE(`Total_TRx`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Total TRx"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(Total_TRx)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_nrx",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "kpi",
+                  "fields": [
+                    {
+                      "name": "measure(Total_NRx)",
+                      "expression": "MEASURE(`Total_NRx`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Total NRx"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(Total_NRx)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 2,
+            "y": 0,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_units",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "kpi",
+                  "fields": [
+                    {
+                      "name": "measure(Total_Units_Dispensed)",
+                      "expression": "MEASURE(`Total_Units_Dispensed`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Units Dispensed"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(Total_Units_Dispensed)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 0,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_gross",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "kpi",
+                  "fields": [
+                    {
+                      "name": "measure(Total_Gross_Sales)",
+                      "expression": "MEASURE(`Total_Gross_Sales`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Gross Sales"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(Total_Gross_Sales)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_rebates",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "kpi",
+                  "fields": [
+                    {
+                      "name": "measure(Total_Rebates)",
+                      "expression": "MEASURE(`Total_Rebates`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Rebates"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(Total_Rebates)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 0,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_net",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "kpi",
+                  "fields": [
+                    {
+                      "name": "measure(Total_Net_Sales)",
+                      "expression": "MEASURE(`Total_Net_Sales`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Net Sales"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(Total_Net_Sales)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 10,
+            "y": 0,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "trend_net",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "daily_trend",
+                  "fields": [
+                    {
+                      "name": "Calendar_Date",
+                      "expression": "`Calendar_Date`"
+                    },
+                    {
+                      "name": "measure(Net_Sales)",
+                      "expression": "MEASURE(`Net_Sales`)"
+                    },
+                    {
+                      "name": "measure(Gross_Sales)",
+                      "expression": "MEASURE(`Gross_Sales`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Daily Net & Gross Sales Trend"
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "Calendar_Date",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fields": [
+                    {
+                      "fieldName": "measure(Net_Sales)"
+                    },
+                    {
+                      "fieldName": "measure(Gross_Sales)"
+                    }
+                  ],
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 6,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "channel_donut",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "channel",
+                  "fields": [
+                    {
+                      "name": "measure(Net_Sales)",
+                      "expression": "MEASURE(`Net_Sales`)"
+                    },
+                    {
+                      "name": "Channel_Type",
+                      "expression": "`Channel_Type`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Net Sales by Channel"
+              },
+              "version": 3,
+              "widgetType": "pie",
+              "encodings": {
+                "angle": {
+                  "fieldName": "measure(Net_Sales)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Net_Sales"
+                },
+                "color": {
+                  "fieldName": "Channel_Type",
+                  "displayName": "Channel_Type",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 2,
+            "width": 6,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "specialty_trx",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "hcp",
+                  "fields": [
+                    {
+                      "name": "Specialty",
+                      "expression": "`Specialty`"
+                    },
+                    {
+                      "name": "measure(Total_TRx)",
+                      "expression": "MEASURE(`Total_TRx`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Total TRx by HCP Specialty"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Specialty",
+                  "displayName": "Specialty",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(Total_TRx)",
+                  "displayName": "Total_TRx",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "Specialty",
+                  "displayName": "Specialty",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 6,
+            "width": 6,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "region_net",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "rep",
+                  "fields": [
+                    {
+                      "name": "Region",
+                      "expression": "`Region`"
+                    },
+                    {
+                      "name": "measure(Net_Sales)",
+                      "expression": "MEASURE(`Net_Sales`)"
+                    }
+                  ],
+                  "disaggregated": false,
+                  "orders": [
+                    {
+                      "direction": "DESC",
+                      "expression": "MEASURE(`Net_Sales`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Net Sales by Region",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Region",
+                  "displayName": "Region",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "measure-reversed",
+                      "measure": {
+                        "fieldName": "measure(Net_Sales)"
+                      }
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(Net_Sales)",
+                  "displayName": "Net_Sales",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "Region",
+                  "displayName": "Region",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 6,
+            "width": 6,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_active_reps",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "active_reps",
+                  "fields": [
+                    {
+                      "name": "measure(Active_Reps)",
+                      "expression": "MEASURE(`Active_Reps`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Active Sales Reps"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(Active_Reps)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 10,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "period_note",
+            "multilineTextboxSpec": {
+              "lines": [
+                "### Period & Definitions\n",
+                "**Data period:** May 1 – May 16, 2026 (gold fact: 200 daily records). Net sales growth vs the previous equivalent period is **not supported** — only one 16-day period exists in the Gold layer, so no prior-period comparison can be computed without inventing data.\n",
+                "\n",
+                "**Metric definitions:** TRx/NRx/Units are summed daily counts; Gross = Units × WAC (as recorded in Gold); Rebates = recorded rebate amounts; Net = Gross − Rebates; Active reps = distinct rep employee IDs with current SCD2 flag only."
+              ]
+            }
+          },
+          "position": {
+            "x": 2,
+            "y": 10,
+            "width": 10,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "product_channel",
+      "displayName": "Product & Channel",
+      "layout": [
+        {
+          "widget": {
+            "name": "brand_net",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "product",
+                  "fields": [
+                    {
+                      "name": "Brand_Name",
+                      "expression": "`Brand_Name`"
+                    },
+                    {
+                      "name": "measure(Net_Sales)",
+                      "expression": "MEASURE(`Net_Sales`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Net Sales by Brand"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Brand_Name",
+                  "displayName": "Brand_Name",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(Net_Sales)",
+                  "displayName": "Net_Sales",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "Brand_Name",
+                  "displayName": "Brand_Name",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "product_trx_nrx",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "product",
+                  "fields": [
+                    {
+                      "name": "Product_Label",
+                      "expression": "`Product_Label`"
+                    },
+                    {
+                      "name": "measure(Total_TRx)",
+                      "expression": "MEASURE(`Total_TRx`)"
+                    },
+                    {
+                      "name": "measure(Total_NRx)",
+                      "expression": "MEASURE(`Total_NRx`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {},
+              "version": 3,
+              "mark": {
+                "layout": "group"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Product_Label",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fields": [
+                    {
+                      "fieldName": "measure(Total_TRx)"
+                    },
+                    {
+                      "fieldName": "measure(Total_NRx)"
+                    }
+                  ],
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 0,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "product_contribution",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "product",
+                  "fields": [
+                    {
+                      "name": "measure(Net_Contribution_Pct)",
+                      "expression": "MEASURE(`Net_Contribution_Pct`)"
+                    },
+                    {
+                      "name": "Product_Label",
+                      "expression": "`Product_Label`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Net Sales Contribution by Product"
+              },
+              "version": 3,
+              "widgetType": "pie",
+              "encodings": {
+                "angle": {
+                  "fieldName": "measure(Net_Contribution_Pct)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Net_Contribution_Pct"
+                },
+                "color": {
+                  "fieldName": "Product_Label",
+                  "displayName": "Product_Label",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 0,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "product_table",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "product",
+                  "fields": [
+                    {
+                      "name": "Product_Label",
+                      "expression": "`Product_Label`"
+                    },
+                    {
+                      "name": "Strength",
+                      "expression": "`Strength`"
+                    },
+                    {
+                      "name": "Therapeutic_Class",
+                      "expression": "`Therapeutic_Class`"
+                    },
+                    {
+                      "name": "measure(Total_TRx)",
+                      "expression": "MEASURE(`Total_TRx`)"
+                    },
+                    {
+                      "name": "measure(Total_NRx)",
+                      "expression": "MEASURE(`Total_NRx`)"
+                    },
+                    {
+                      "name": "measure(Total_Units_Dispensed)",
+                      "expression": "MEASURE(`Total_Units_Dispensed`)"
+                    },
+                    {
+                      "name": "measure(Gross_Sales)",
+                      "expression": "MEASURE(`Gross_Sales`)"
+                    },
+                    {
+                      "name": "measure(Rebate_Amount)",
+                      "expression": "MEASURE(`Rebate_Amount`)"
+                    },
+                    {
+                      "name": "measure(Net_Sales)",
+                      "expression": "MEASURE(`Net_Sales`)"
+                    },
+                    {
+                      "name": "measure(Net_Contribution_Pct)",
+                      "expression": "MEASURE(`Net_Contribution_Pct`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Product Detail"
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "Product_Label"
+                  },
+                  {
+                    "fieldName": "Strength"
+                  },
+                  {
+                    "fieldName": "Therapeutic_Class"
+                  },
+                  {
+                    "fieldName": "measure(Total_TRx)"
+                  },
+                  {
+                    "fieldName": "measure(Total_NRx)"
+                  },
+                  {
+                    "fieldName": "measure(Total_Units_Dispensed)"
+                  },
+                  {
+                    "fieldName": "measure(Gross_Sales)"
+                  },
+                  {
+                    "fieldName": "measure(Rebate_Amount)"
+                  },
+                  {
+                    "fieldName": "measure(Net_Sales)"
+                  },
+                  {
+                    "fieldName": "measure(Net_Contribution_Pct)"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 4,
+            "width": 12,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "channel_net",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "channel",
+                  "fields": [
+                    {
+                      "name": "Channel_Type",
+                      "expression": "`Channel_Type`"
+                    },
+                    {
+                      "name": "measure(Net_Sales)",
+                      "expression": "MEASURE(`Net_Sales`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Net Sales by Channel"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Channel_Type",
+                  "displayName": "Channel_Type",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(Net_Sales)",
+                  "displayName": "Net_Sales",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "Channel_Type",
+                  "displayName": "Channel_Type",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 9,
+            "width": 6,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "channel_trx_nrx",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "channel",
+                  "fields": [
+                    {
+                      "name": "Channel_Type",
+                      "expression": "`Channel_Type`"
+                    },
+                    {
+                      "name": "measure(Total_TRx)",
+                      "expression": "MEASURE(`Total_TRx`)"
+                    },
+                    {
+                      "name": "measure(Total_NRx)",
+                      "expression": "MEASURE(`Total_NRx`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {},
+              "version": 3,
+              "mark": {
+                "layout": "group"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Channel_Type",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fields": [
+                    {
+                      "fieldName": "measure(Total_TRx)"
+                    },
+                    {
+                      "fieldName": "measure(Total_NRx)"
+                    }
+                  ],
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 9,
+            "width": 6,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "channel_table",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "channel",
+                  "fields": [
+                    {
+                      "name": "Channel_Type",
+                      "expression": "`Channel_Type`"
+                    },
+                    {
+                      "name": "measure(Total_TRx)",
+                      "expression": "MEASURE(`Total_TRx`)"
+                    },
+                    {
+                      "name": "measure(Total_NRx)",
+                      "expression": "MEASURE(`Total_NRx`)"
+                    },
+                    {
+                      "name": "measure(Total_Units_Dispensed)",
+                      "expression": "MEASURE(`Total_Units_Dispensed`)"
+                    },
+                    {
+                      "name": "measure(Gross_Sales)",
+                      "expression": "MEASURE(`Gross_Sales`)"
+                    },
+                    {
+                      "name": "measure(Rebate_Amount)",
+                      "expression": "MEASURE(`Rebate_Amount`)"
+                    },
+                    {
+                      "name": "measure(Net_Sales)",
+                      "expression": "MEASURE(`Net_Sales`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Channel Comparison"
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "Channel_Type"
+                  },
+                  {
+                    "fieldName": "measure(Total_TRx)"
+                  },
+                  {
+                    "fieldName": "measure(Total_NRx)"
+                  },
+                  {
+                    "fieldName": "measure(Total_Units_Dispensed)"
+                  },
+                  {
+                    "fieldName": "measure(Gross_Sales)"
+                  },
+                  {
+                    "fieldName": "measure(Rebate_Amount)"
+                  },
+                  {
+                    "fieldName": "measure(Net_Sales)"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 13,
+            "width": 12,
+            "height": 4
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "territory_quality",
+      "displayName": "Territory History & Data Quality",
+      "layout": [
+        {
+          "widget": {
+            "name": "reassign_bar",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "rep_change",
+                  "fields": [
+                    {
+                      "name": "Assignment_Period",
+                      "expression": "`Assignment_Period`"
+                    },
+                    {
+                      "name": "Rep_Name",
+                      "expression": "`Rep_Name`"
+                    },
+                    {
+                      "name": "measure(Net_Sales)",
+                      "expression": "MEASURE(`Net_Sales`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Territory Reassignment — Net Sales Before vs After May 15, 2026"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Rep_Name",
+                  "displayName": "Rep_Name",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(Net_Sales)",
+                  "displayName": "Net_Sales",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "Assignment_Period",
+                  "displayName": "Assignment_Period",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "reassign_table",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "rep_change",
+                  "fields": [
+                    {
+                      "name": "Rep_Name",
+                      "expression": "`Rep_Name`"
+                    },
+                    {
+                      "name": "Assignment_Period",
+                      "expression": "`Assignment_Period`"
+                    },
+                    {
+                      "name": "Region",
+                      "expression": "`Region`"
+                    },
+                    {
+                      "name": "Territory_Code",
+                      "expression": "`Territory_Code`"
+                    },
+                    {
+                      "name": "measure(Total_TRx)",
+                      "expression": "MEASURE(`Total_TRx`)"
+                    },
+                    {
+                      "name": "measure(Net_Sales)",
+                      "expression": "MEASURE(`Net_Sales`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Reassignment Detail (Point-in-Time Attribution)"
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "Rep_Name"
+                  },
+                  {
+                    "fieldName": "Assignment_Period"
+                  },
+                  {
+                    "fieldName": "Region"
+                  },
+                  {
+                    "fieldName": "Territory_Code"
+                  },
+                  {
+                    "fieldName": "measure(Total_TRx)"
+                  },
+                  {
+                    "fieldName": "measure(Net_Sales)"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 4,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "history_table",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "assign_history",
+                  "fields": [
+                    {
+                      "name": "Rep_Name",
+                      "expression": "`Rep_Name`"
+                    },
+                    {
+                      "name": "Rep_Employee_ID",
+                      "expression": "`Rep_Employee_ID`"
+                    },
+                    {
+                      "name": "Region",
+                      "expression": "`Region`"
+                    },
+                    {
+                      "name": "Territory_Code",
+                      "expression": "`Territory_Code`"
+                    },
+                    {
+                      "name": "Role",
+                      "expression": "`Role`"
+                    },
+                    {
+                      "name": "Effective_Start_Date",
+                      "expression": "`Effective_Start_Date`"
+                    },
+                    {
+                      "name": "Effective_End_Date",
+                      "expression": "`Effective_End_Date`"
+                    },
+                    {
+                      "name": "Is_Current_Flag",
+                      "expression": "`Is_Current_Flag`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Rep Assignment History (SCD2)"
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "Rep_Name"
+                  },
+                  {
+                    "fieldName": "Rep_Employee_ID"
+                  },
+                  {
+                    "fieldName": "Region"
+                  },
+                  {
+                    "fieldName": "Territory_Code"
+                  },
+                  {
+                    "fieldName": "Role"
+                  },
+                  {
+                    "fieldName": "Effective_Start_Date"
+                  },
+                  {
+                    "fieldName": "Effective_End_Date"
+                  },
+                  {
+                    "fieldName": "Is_Current_Flag"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 4,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "quality_table",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "quality",
+                  "fields": [
+                    {
+                      "name": "Check_Name",
+                      "expression": "`Check_Name`"
+                    },
+                    {
+                      "name": "Check_Value",
+                      "expression": "`Check_Value`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Gold Data Quality Checks"
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "Check_Name"
+                  },
+                  {
+                    "fieldName": "Check_Value"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 9,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "insights",
+            "multilineTextboxSpec": {
+              "lines": [
+                "### Business Insights\n",
+                "\n",
+                "* **Scale:** $4.66M net sales on 1,920 TRx across 200 daily records (May 1–16, 2026), 25 active reps in 5 territories.\n",
+                "* **Concentration:** Emily Johnson is a clear outlier HCP (~$1.27M net sales ≈ 27% of company net sales); the next HCP (Brian Martinez) is at ~$0.37M.\n",
+                "* **Channel mix is flat:** Speaker Program Detail ($1.33M), Virtual Detail ($1.23M), Digital Email ($1.21M) and Face-to-Face ($0.89M) are close, with Face-to-Face the laggard at ~19% of net sales.\n",
+                "* **Territory reassignment (May 15):** Point-in-time attribution shows clear hand-offs — e.g., Kevin Zhang's covered sales rise from ~$10.6K before to ~$169K after his move, while Laura Campbell's pre-move territory (~$456K) transfers out; compare rep performance before vs after on this page.\n",
+                "* **Data quality:** all 11 gold checks pass — 0 duplicate fact keys, 0 orphan date/HCP/HCO/product/rep keys, 0 invalid effective dates, and 0 net-sales reconciliation errors against 200 fact rows."
+              ]
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 9,
+            "width": 6,
+            "height": 5
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "providers_territory",
+      "displayName": "Providers & Territory",
+      "layout": [
+        {
+          "widget": {
+            "name": "top10_hcp",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "hcp",
+                  "fields": [
+                    {
+                      "name": "HCP_Name",
+                      "expression": "`HCP_Name`"
+                    },
+                    {
+                      "name": "measure(Net_Sales)",
+                      "expression": "MEASURE(`Net_Sales`)"
+                    }
+                  ],
+                  "disaggregated": false,
+                  "orders": [
+                    {
+                      "direction": "DESC",
+                      "expression": "MEASURE(`Net_Sales`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Top 10 HCPs by Net Sales",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "HCP_Name",
+                  "displayName": "HCP_Name",
+                  "scale": {
+                    "type": "categorical",
+                    "categorySize": {
+                      "number": 10,
+                      "type": "number-of-categories"
+                    },
+                    "sort": {
+                      "by": "measure-reversed",
+                      "measure": {
+                        "fieldName": "measure(Net_Sales)"
+                      }
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(Net_Sales)",
+                  "displayName": "Net_Sales",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "HCP_Name",
+                  "displayName": "HCP_Name",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "specialty_net",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "hcp",
+                  "fields": [
+                    {
+                      "name": "Specialty",
+                      "expression": "`Specialty`"
+                    },
+                    {
+                      "name": "measure(Net_Sales)",
+                      "expression": "MEASURE(`Net_Sales`)"
+                    }
+                  ],
+                  "disaggregated": false,
+                  "orders": [
+                    {
+                      "direction": "DESC",
+                      "expression": "MEASURE(`Net_Sales`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Net Sales by HCP Specialty",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Specialty",
+                  "displayName": "Specialty",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "measure-reversed",
+                      "measure": {
+                        "fieldName": "measure(Net_Sales)"
+                      }
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(Net_Sales)",
+                  "displayName": "Net_Sales",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "Specialty",
+                  "displayName": "Specialty",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 6,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "facility_net",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "hco",
+                  "fields": [
+                    {
+                      "name": "Facility_Name",
+                      "expression": "`Facility_Name`"
+                    },
+                    {
+                      "name": "measure(Net_Sales)",
+                      "expression": "MEASURE(`Net_Sales`)"
+                    }
+                  ],
+                  "disaggregated": false,
+                  "orders": [
+                    {
+                      "direction": "DESC",
+                      "expression": "MEASURE(`Net_Sales`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Net Sales by Facility",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Facility_Name",
+                  "displayName": "Facility_Name",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "measure-reversed",
+                      "measure": {
+                        "fieldName": "measure(Net_Sales)"
+                      }
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(Net_Sales)",
+                  "displayName": "Net_Sales",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "Facility_Name",
+                  "displayName": "Facility_Name",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 4,
+            "width": 6,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "region_net",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "rep",
+                  "fields": [
+                    {
+                      "name": "Region",
+                      "expression": "`Region`"
+                    },
+                    {
+                      "name": "measure(Net_Sales)",
+                      "expression": "MEASURE(`Net_Sales`)"
+                    }
+                  ],
+                  "disaggregated": false,
+                  "orders": [
+                    {
+                      "direction": "DESC",
+                      "expression": "MEASURE(`Net_Sales`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Net Sales by Region",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Region",
+                  "displayName": "Region",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "measure-reversed",
+                      "measure": {
+                        "fieldName": "measure(Net_Sales)"
+                      }
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(Net_Sales)",
+                  "displayName": "Net_Sales",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "Region",
+                  "displayName": "Region",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 4,
+            "width": 6,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "hcp_table",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "hcp",
+                  "fields": [
+                    {
+                      "name": "HCP_Name",
+                      "expression": "`HCP_Name`"
+                    },
+                    {
+                      "name": "Specialty",
+                      "expression": "`Specialty`"
+                    },
+                    {
+                      "name": "Facility_Name",
+                      "expression": "`Facility_Name`"
+                    },
+                    {
+                      "name": "State",
+                      "expression": "`State`"
+                    },
+                    {
+                      "name": "measure(Total_TRx)",
+                      "expression": "MEASURE(`Total_TRx`)"
+                    },
+                    {
+                      "name": "measure(Total_NRx)",
+                      "expression": "MEASURE(`Total_NRx`)"
+                    },
+                    {
+                      "name": "measure(Total_Units_Dispensed)",
+                      "expression": "MEASURE(`Total_Units_Dispensed`)"
+                    },
+                    {
+                      "name": "measure(Net_Sales)",
+                      "expression": "MEASURE(`Net_Sales`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "HCP Performance"
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "HCP_Name"
+                  },
+                  {
+                    "fieldName": "Specialty"
+                  },
+                  {
+                    "fieldName": "Facility_Name"
+                  },
+                  {
+                    "fieldName": "State"
+                  },
+                  {
+                    "fieldName": "measure(Total_TRx)"
+                  },
+                  {
+                    "fieldName": "measure(Total_NRx)"
+                  },
+                  {
+                    "fieldName": "measure(Total_Units_Dispensed)"
+                  },
+                  {
+                    "fieldName": "measure(Net_Sales)"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 8,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "territory_net",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "rep",
+                  "fields": [
+                    {
+                      "name": "Territory_Code",
+                      "expression": "`Territory_Code`"
+                    },
+                    {
+                      "name": "measure(Net_Sales)",
+                      "expression": "MEASURE(`Net_Sales`)"
+                    }
+                  ],
+                  "disaggregated": false,
+                  "orders": [
+                    {
+                      "direction": "DESC",
+                      "expression": "MEASURE(`Net_Sales`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Net Sales by Territory",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Territory_Code",
+                  "displayName": "Territory_Code",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "measure-reversed",
+                      "measure": {
+                        "fieldName": "measure(Net_Sales)"
+                      }
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(Net_Sales)",
+                  "displayName": "Net_Sales",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "Territory_Code",
+                  "displayName": "Territory_Code",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 8,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "rep_table",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "rep",
+                  "fields": [
+                    {
+                      "name": "Rep_Name",
+                      "expression": "`Rep_Name`"
+                    },
+                    {
+                      "name": "Rep_Employee_ID",
+                      "expression": "`Rep_Employee_ID`"
+                    },
+                    {
+                      "name": "Region",
+                      "expression": "`Region`"
+                    },
+                    {
+                      "name": "Territory_Code",
+                      "expression": "`Territory_Code`"
+                    },
+                    {
+                      "name": "measure(Total_TRx)",
+                      "expression": "MEASURE(`Total_TRx`)"
+                    },
+                    {
+                      "name": "measure(Total_NRx)",
+                      "expression": "MEASURE(`Total_NRx`)"
+                    },
+                    {
+                      "name": "measure(Total_Units_Dispensed)",
+                      "expression": "MEASURE(`Total_Units_Dispensed`)"
+                    },
+                    {
+                      "name": "measure(Net_Sales)",
+                      "expression": "MEASURE(`Net_Sales`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Representative Performance"
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "Rep_Name"
+                  },
+                  {
+                    "fieldName": "Rep_Employee_ID"
+                  },
+                  {
+                    "fieldName": "Region"
+                  },
+                  {
+                    "fieldName": "Territory_Code"
+                  },
+                  {
+                    "fieldName": "measure(Total_TRx)"
+                  },
+                  {
+                    "fieldName": "measure(Total_NRx)"
+                  },
+                  {
+                    "fieldName": "measure(Total_Units_Dispensed)"
+                  },
+                  {
+                    "fieldName": "measure(Net_Sales)"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 13,
+            "width": 12,
+            "height": 5
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "global_filters",
+      "displayName": "Global Filters",
+      "layout": [
+        {
+          "widget": {
+            "name": "f_date",
+            "queries": [
+              {
+                "name": "dashboards/01f1d13d23bb144bb5c7d05e8a1718bc/datasets/01f1d13dd54613629b41387e16e4d401_Calendar_Date",
+                "query": {
+                  "datasetName": "kpi",
+                  "fields": [
+                    {
+                      "name": "Calendar_Date",
+                      "expression": "`Calendar_Date`"
+                    },
+                    {
+                      "name": "Calendar_Date_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1d13d23bb144bb5c7d05e8a1718bc/datasets/01f1d13dd4a8145cab6351473fd4ffa6_Calendar_Date",
+                "query": {
+                  "datasetName": "daily_trend",
+                  "fields": [
+                    {
+                      "name": "Calendar_Date",
+                      "expression": "`Calendar_Date`"
+                    },
+                    {
+                      "name": "Calendar_Date_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1d13d23bb144bb5c7d05e8a1718bc/datasets/01f1d13dd63d1f2cb50baec07b6f0028_Calendar_Date",
+                "query": {
+                  "datasetName": "product",
+                  "fields": [
+                    {
+                      "name": "Calendar_Date",
+                      "expression": "`Calendar_Date`"
+                    },
+                    {
+                      "name": "Calendar_Date_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1d13d23bb144bb5c7d05e8a1718bc/datasets/01f1d13dd322180e8aaf81666a118211_Calendar_Date",
+                "query": {
+                  "datasetName": "channel",
+                  "fields": [
+                    {
+                      "name": "Calendar_Date",
+                      "expression": "`Calendar_Date`"
+                    },
+                    {
+                      "name": "Calendar_Date_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1d13d23bb144bb5c7d05e8a1718bc/datasets/01f1d13dd6d019309ed8575df806da84_Calendar_Date",
+                "query": {
+                  "datasetName": "hcp",
+                  "fields": [
+                    {
+                      "name": "Calendar_Date",
+                      "expression": "`Calendar_Date`"
+                    },
+                    {
+                      "name": "Calendar_Date_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1d13d23bb144bb5c7d05e8a1718bc/datasets/01f1d13de5161e7097d297bb68faa1ca_Calendar_Date",
+                "query": {
+                  "datasetName": "hco",
+                  "fields": [
+                    {
+                      "name": "Calendar_Date",
+                      "expression": "`Calendar_Date`"
+                    },
+                    {
+                      "name": "Calendar_Date_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1d13d23bb144bb5c7d05e8a1718bc/datasets/01f1d13de48818bd95f75974edd55e00_Calendar_Date",
+                "query": {
+                  "datasetName": "rep",
+                  "fields": [
+                    {
+                      "name": "Calendar_Date",
+                      "expression": "`Calendar_Date`"
+                    },
+                    {
+                      "name": "Calendar_Date_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1d13d23bb144bb5c7d05e8a1718bc/datasets/01f1d13de5871ee9892ca9472ddc153e_Calendar_Date",
+                "query": {
+                  "datasetName": "rep_change",
+                  "fields": [
+                    {
+                      "name": "Calendar_Date",
+                      "expression": "`Calendar_Date`"
+                    },
+                    {
+                      "name": "Calendar_Date_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {},
+              "widgetType": "filter-date-range-picker",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "Calendar_Date",
+                    "queryName": "dashboards/01f1d13d23bb144bb5c7d05e8a1718bc/datasets/01f1d13dd54613629b41387e16e4d401_Calendar_Date"
+                  },
+                  {
+                    "fieldName": "Calendar_Date",
+                    "queryName": "dashboards/01f1d13d23bb144bb5c7d05e8a1718bc/datasets/01f1d13dd4a8145cab6351473fd4ffa6_Calendar_Date"
+                  },
+                  {
+                    "fieldName": "Calendar_Date",
+                    "queryName": "dashboards/01f1d13d23bb144bb5c7d05e8a1718bc/datasets/01f1d13dd63d1f2cb50baec07b6f0028_Calendar_Date"
+                  },
+                  {
+                    "fieldName": "Calendar_Date",
+                    "queryName": "dashboards/01f1d13d23bb144bb5c7d05e8a1718bc/datasets/01f1d13dd322180e8aaf81666a118211_Calendar_Date"
+                  },
+                  {
+                    "fieldName": "Calendar_Date",
+                    "queryName": "dashboards/01f1d13d23bb144bb5c7d05e8a1718bc/datasets/01f1d13dd6d019309ed8575df806da84_Calendar_Date"
+                  },
+                  {
+                    "fieldName": "Calendar_Date",
+                    "queryName": "dashboards/01f1d13d23bb144bb5c7d05e8a1718bc/datasets/01f1d13de5161e7097d297bb68faa1ca_Calendar_Date"
+                  },
+                  {
+                    "fieldName": "Calendar_Date",
+                    "queryName": "dashboards/01f1d13d23bb144bb5c7d05e8a1718bc/datasets/01f1d13de48818bd95f75974edd55e00_Calendar_Date"
+                  },
+                  {
+                    "fieldName": "Calendar_Date",
+                    "queryName": "dashboards/01f1d13d23bb144bb5c7d05e8a1718bc/datasets/01f1d13de5871ee9892ca9472ddc153e_Calendar_Date"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "f_brand",
+            "queries": [
+              {
+                "name": "dashboards/01f1d13d23bb144bb5c7d05e8a1718bc/datasets/01f1d13dd63d1f2cb50baec07b6f0028_Brand_Name",
+                "query": {
+                  "datasetName": "product",
+                  "fields": [
+                    {
+                      "name": "Brand_Name",
+                      "expression": "`Brand_Name`"
+                    },
+                    {
+                      "name": "Brand_Name_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Brand"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "Brand_Name",
+                    "queryName": "dashboards/01f1d13d23bb144bb5c7d05e8a1718bc/datasets/01f1d13dd63d1f2cb50baec07b6f0028_Brand_Name"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 0,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "f_class",
+            "queries": [
+              {
+                "name": "dashboards/01f1d13d23bb144bb5c7d05e8a1718bc/datasets/01f1d13dd63d1f2cb50baec07b6f0028_Therapeutic_Class",
+                "query": {
+                  "datasetName": "product",
+                  "fields": [
+                    {
+                      "name": "Therapeutic_Class",
+                      "expression": "`Therapeutic_Class`"
+                    },
+                    {
+                      "name": "Therapeutic_Class_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Therapeutic Class"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "Therapeutic_Class",
+                    "queryName": "dashboards/01f1d13d23bb144bb5c7d05e8a1718bc/datasets/01f1d13dd63d1f2cb50baec07b6f0028_Therapeutic_Class"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 0,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "f_region",
+            "queries": [
+              {
+                "name": "dashboards/01f1d13d23bb144bb5c7d05e8a1718bc/datasets/01f1d13de48818bd95f75974edd55e00_Region",
+                "query": {
+                  "datasetName": "rep",
+                  "fields": [
+                    {
+                      "name": "Region",
+                      "expression": "`Region`"
+                    },
+                    {
+                      "name": "Region_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1d13d23bb144bb5c7d05e8a1718bc/datasets/01f1d13de5871ee9892ca9472ddc153e_Region",
+                "query": {
+                  "datasetName": "rep_change",
+                  "fields": [
+                    {
+                      "name": "Region",
+                      "expression": "`Region`"
+                    },
+                    {
+                      "name": "Region_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {},
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "Region",
+                    "queryName": "dashboards/01f1d13d23bb144bb5c7d05e8a1718bc/datasets/01f1d13de48818bd95f75974edd55e00_Region"
+                  },
+                  {
+                    "fieldName": "Region",
+                    "queryName": "dashboards/01f1d13d23bb144bb5c7d05e8a1718bc/datasets/01f1d13de5871ee9892ca9472ddc153e_Region"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "f_territory",
+            "queries": [
+              {
+                "name": "dashboards/01f1d13d23bb144bb5c7d05e8a1718bc/datasets/01f1d13de48818bd95f75974edd55e00_Territory_Code",
+                "query": {
+                  "datasetName": "rep",
+                  "fields": [
+                    {
+                      "name": "Territory_Code",
+                      "expression": "`Territory_Code`"
+                    },
+                    {
+                      "name": "Territory_Code_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1d13d23bb144bb5c7d05e8a1718bc/datasets/01f1d13de5871ee9892ca9472ddc153e_Territory_Code",
+                "query": {
+                  "datasetName": "rep_change",
+                  "fields": [
+                    {
+                      "name": "Territory_Code",
+                      "expression": "`Territory_Code`"
+                    },
+                    {
+                      "name": "Territory_Code_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {},
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "Territory_Code",
+                    "queryName": "dashboards/01f1d13d23bb144bb5c7d05e8a1718bc/datasets/01f1d13de48818bd95f75974edd55e00_Territory_Code"
+                  },
+                  {
+                    "fieldName": "Territory_Code",
+                    "queryName": "dashboards/01f1d13d23bb144bb5c7d05e8a1718bc/datasets/01f1d13de5871ee9892ca9472ddc153e_Territory_Code"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 2,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "f_rep",
+            "queries": [
+              {
+                "name": "dashboards/01f1d13d23bb144bb5c7d05e8a1718bc/datasets/01f1d13de48818bd95f75974edd55e00_Rep_Name",
+                "query": {
+                  "datasetName": "rep",
+                  "fields": [
+                    {
+                      "name": "Rep_Name",
+                      "expression": "`Rep_Name`"
+                    },
+                    {
+                      "name": "Rep_Name_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1d13d23bb144bb5c7d05e8a1718bc/datasets/01f1d13de5871ee9892ca9472ddc153e_Rep_Name",
+                "query": {
+                  "datasetName": "rep_change",
+                  "fields": [
+                    {
+                      "name": "Rep_Name",
+                      "expression": "`Rep_Name`"
+                    },
+                    {
+                      "name": "Rep_Name_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {},
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "Rep_Name",
+                    "queryName": "dashboards/01f1d13d23bb144bb5c7d05e8a1718bc/datasets/01f1d13de48818bd95f75974edd55e00_Rep_Name"
+                  },
+                  {
+                    "fieldName": "Rep_Name",
+                    "queryName": "dashboards/01f1d13d23bb144bb5c7d05e8a1718bc/datasets/01f1d13de5871ee9892ca9472ddc153e_Rep_Name"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 2,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "f_channel",
+            "queries": [
+              {
+                "name": "dashboards/01f1d13d23bb144bb5c7d05e8a1718bc/datasets/01f1d13dd322180e8aaf81666a118211_Channel_Type",
+                "query": {
+                  "datasetName": "channel",
+                  "fields": [
+                    {
+                      "name": "Channel_Type",
+                      "expression": "`Channel_Type`"
+                    },
+                    {
+                      "name": "Channel_Type_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Channel"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "Channel_Type",
+                    "queryName": "dashboards/01f1d13d23bb144bb5c7d05e8a1718bc/datasets/01f1d13dd322180e8aaf81666a118211_Channel_Type"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 4,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "f_specialty",
+            "queries": [
+              {
+                "name": "dashboards/01f1d13d23bb144bb5c7d05e8a1718bc/datasets/01f1d13dd6d019309ed8575df806da84_Specialty",
+                "query": {
+                  "datasetName": "hcp",
+                  "fields": [
+                    {
+                      "name": "Specialty",
+                      "expression": "`Specialty`"
+                    },
+                    {
+                      "name": "Specialty_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Specialty"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "Specialty",
+                    "queryName": "dashboards/01f1d13d23bb144bb5c7d05e8a1718bc/datasets/01f1d13dd6d019309ed8575df806da84_Specialty"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 4,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "f_facility",
+            "queries": [
+              {
+                "name": "dashboards/01f1d13d23bb144bb5c7d05e8a1718bc/datasets/01f1d13dd6d019309ed8575df806da84_Facility_Type",
+                "query": {
+                  "datasetName": "hcp",
+                  "fields": [
+                    {
+                      "name": "Facility_Type",
+                      "expression": "`Facility_Type`"
+                    },
+                    {
+                      "name": "Facility_Type_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1d13d23bb144bb5c7d05e8a1718bc/datasets/01f1d13de5161e7097d297bb68faa1ca_Facility_Type",
+                "query": {
+                  "datasetName": "hco",
+                  "fields": [
+                    {
+                      "name": "Facility_Type",
+                      "expression": "`Facility_Type`"
+                    },
+                    {
+                      "name": "Facility_Type_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {},
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "Facility_Type",
+                    "queryName": "dashboards/01f1d13d23bb144bb5c7d05e8a1718bc/datasets/01f1d13dd6d019309ed8575df806da84_Facility_Type"
+                  },
+                  {
+                    "fieldName": "Facility_Type",
+                    "queryName": "dashboards/01f1d13d23bb144bb5c7d05e8a1718bc/datasets/01f1d13de5161e7097d297bb68faa1ca_Facility_Type"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 4,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "f_state",
+            "queries": [
+              {
+                "name": "dashboards/01f1d13d23bb144bb5c7d05e8a1718bc/datasets/01f1d13dd6d019309ed8575df806da84_State",
+                "query": {
+                  "datasetName": "hcp",
+                  "fields": [
+                    {
+                      "name": "State",
+                      "expression": "`State`"
+                    },
+                    {
+                      "name": "State_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1d13d23bb144bb5c7d05e8a1718bc/datasets/01f1d13de5161e7097d297bb68faa1ca_State",
+                "query": {
+                  "datasetName": "hco",
+                  "fields": [
+                    {
+                      "name": "State",
+                      "expression": "`State`"
+                    },
+                    {
+                      "name": "State_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {},
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "State",
+                    "queryName": "dashboards/01f1d13d23bb144bb5c7d05e8a1718bc/datasets/01f1d13dd6d019309ed8575df806da84_State"
+                  },
+                  {
+                    "fieldName": "State",
+                    "queryName": "dashboards/01f1d13d23bb144bb5c7d05e8a1718bc/datasets/01f1d13de5161e7097d297bb68faa1ca_State"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 6,
+            "width": 4,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_GLOBAL_FILTERS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "canvasBackgroundColor": {
+        "light": "#FFFFFF"
+      },
+      "widgetBackgroundColor": {
+        "light": "#FFFFFF"
+      },
+      "widgetBorderColor": {
+        "light": "#E2E8F0"
+      },
+      "selectionColor": {
+        "light": "#2272B4"
+      },
+      "visualizationColors": [
+        "#2375A8",
+        "#15AFDD",
+        "#52A870",
+        "#C89930",
+        "#C85070",
+        "#7B6BC9",
+        "#3A9E7C"
+      ],
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED",
+      "widgetPadding": 12,
+      "widgetMargin": 8,
+      "widgetCornerRadius": 8,
+      "fontSettings": {
+        "base": {
+          "fontFamily": "Inter"
+        },
+        "widgetTitle": {
+          "fontColor": {
+            "light": "#1B2A4A"
+          },
+          "fontWeight": 600
+        }
+      },
+      "gridLineColor": {
+        "light": "#E9EEF4"
+      }
+    },
+    "applyModeEnabled": false
+  }
+}

@@ -1,0 +1,456 @@
+{
+  "datasets": [
+    {
+      "name": "brand_channel",
+      "displayName": "Brand & Channel Demand (Gold Fact)",
+      "config": {
+        "source": "lifescience_casestudy.gold.fact_daily_commercial_sales",
+        "measures": [
+          {
+            "name": "Total_TRx",
+            "expr": "SUM(TRx_Count)",
+            "displayName": "TRx"
+          },
+          {
+            "name": "Total_NRx",
+            "expr": "SUM(NRx_Count)",
+            "displayName": "NRx"
+          },
+          {
+            "name": "Total_Units_Dispensed",
+            "expr": "SUM(Units_Dispensed)",
+            "displayName": "Units Dispensed"
+          },
+          {
+            "name": "Gross_Sales",
+            "expr": "SUM(Gross_Sales_Amount)",
+            "displayName": "Gross Sales",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "Net_Sales",
+            "expr": "SUM(Net_Sales_Amount)",
+            "displayName": "Net Sales",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          }
+        ],
+        "version": "1.1",
+        "dimensions": [
+          {
+            "name": "Brand_Name",
+            "expr": "dp.Brand_Name",
+            "displayName": "Brand"
+          },
+          {
+            "name": "Therapeutic_Class",
+            "expr": "dp.Therapeutic_Class",
+            "displayName": "Therapeutic Class"
+          },
+          {
+            "name": "Channel_Type",
+            "expr": "Channel_Type",
+            "displayName": "Channel"
+          },
+          {
+            "name": "Facility_Type",
+            "expr": "dho.Facility_Type",
+            "displayName": "Facility Type"
+          },
+          {
+            "name": "Calendar_Date",
+            "expr": "dd.Calendar_Date",
+            "displayName": "Calendar Date"
+          }
+        ],
+        "joins": [
+          {
+            "name": "dp",
+            "source": "lifescience_casestudy.gold.dim_product",
+            "on": "source.Product_Key = dp.Product_Key",
+            "cardinality": "many_to_one"
+          },
+          {
+            "name": "dho",
+            "source": "lifescience_casestudy.gold.dim_hco",
+            "on": "source.HCO_Key = dho.HCO_Key",
+            "cardinality": "many_to_one"
+          },
+          {
+            "name": "dd",
+            "source": "lifescience_casestudy.gold.dim_date",
+            "on": "source.Date_Key = dd.Date_Key",
+            "cardinality": "many_to_one"
+          }
+        ]
+      }
+    }
+  ],
+  "pages": [
+    {
+      "name": "9205f94d",
+      "displayName": "Page 1",
+      "layout": [
+        {
+          "widget": {
+            "name": "daily_trend",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "brand_channel",
+                  "fields": [
+                    {
+                      "name": "Calendar_Date",
+                      "expression": "`Calendar_Date`"
+                    },
+                    {
+                      "name": "measure(Total_TRx)",
+                      "expression": "MEASURE(`Total_TRx`)"
+                    },
+                    {
+                      "name": "measure(Gross_Sales)",
+                      "expression": "MEASURE(`Gross_Sales`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Daily TRx & Gross Sales Trend"
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "Calendar_Date",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fields": [
+                    {
+                      "fieldName": "measure(Total_TRx)"
+                    },
+                    {
+                      "fieldName": "measure(Gross_Sales)"
+                    }
+                  ],
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "brand_gross_trx",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "brand_channel",
+                  "fields": [
+                    {
+                      "name": "Brand_Name",
+                      "expression": "`Brand_Name`"
+                    },
+                    {
+                      "name": "measure(Gross_Sales)",
+                      "expression": "MEASURE(`Gross_Sales`)"
+                    },
+                    {
+                      "name": "measure(Total_TRx)",
+                      "expression": "MEASURE(`Total_TRx`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Gross Sales & TRx by Brand"
+              },
+              "version": 3,
+              "mark": {
+                "layout": "group"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Brand_Name",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fields": [
+                    {
+                      "fieldName": "measure(Gross_Sales)"
+                    },
+                    {
+                      "fieldName": "measure(Total_TRx)"
+                    }
+                  ],
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 4,
+            "width": 6,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "channel_gross_trx",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "brand_channel",
+                  "fields": [
+                    {
+                      "name": "Channel_Type",
+                      "expression": "`Channel_Type`"
+                    },
+                    {
+                      "name": "measure(Gross_Sales)",
+                      "expression": "MEASURE(`Gross_Sales`)"
+                    },
+                    {
+                      "name": "measure(Total_TRx)",
+                      "expression": "MEASURE(`Total_TRx`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Gross Sales & TRx by Channel"
+              },
+              "version": 3,
+              "mark": {
+                "layout": "group"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Channel_Type",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fields": [
+                    {
+                      "fieldName": "measure(Gross_Sales)"
+                    },
+                    {
+                      "fieldName": "measure(Total_TRx)"
+                    }
+                  ],
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 4,
+            "width": 6,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "brand_channel_table",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "brand_channel",
+                  "fields": [
+                    {
+                      "name": "Brand_Name",
+                      "expression": "`Brand_Name`"
+                    },
+                    {
+                      "name": "Channel_Type",
+                      "expression": "`Channel_Type`"
+                    },
+                    {
+                      "name": "measure(Total_TRx)",
+                      "expression": "MEASURE(`Total_TRx`)"
+                    },
+                    {
+                      "name": "measure(Total_NRx)",
+                      "expression": "MEASURE(`Total_NRx`)"
+                    },
+                    {
+                      "name": "measure(Total_Units_Dispensed)",
+                      "expression": "MEASURE(`Total_Units_Dispensed`)"
+                    },
+                    {
+                      "name": "measure(Gross_Sales)",
+                      "expression": "MEASURE(`Gross_Sales`)"
+                    },
+                    {
+                      "name": "measure(Net_Sales)",
+                      "expression": "MEASURE(`Net_Sales`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Brand × Channel Comparison"
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "Brand_Name"
+                  },
+                  {
+                    "fieldName": "Channel_Type"
+                  },
+                  {
+                    "fieldName": "measure(Total_TRx)"
+                  },
+                  {
+                    "fieldName": "measure(Total_NRx)"
+                  },
+                  {
+                    "fieldName": "measure(Total_Units_Dispensed)"
+                  },
+                  {
+                    "fieldName": "measure(Gross_Sales)"
+                  },
+                  {
+                    "fieldName": "measure(Net_Sales)"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 8,
+            "width": 12,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "methodology",
+            "multilineTextboxSpec": {
+              "lines": [
+                "### Methodology & Definitions\n",
+                "**Data period:** May 1 – May 16, 2026 (gold fact: 200 daily records).\n",
+                "\n",
+                "**Metric definitions:** TRx and NRx are summed daily prescription counts; Units Dispensed is the summed daily quantity; Gross Sales = Units × WAC (wholesale acquisition cost, as recorded in the Gold layer); Net Sales = Gross − Rebates (recorded rebate amounts). All monetary values are USD. Source: `lifescience_casestudy.gold.fact_daily_commercial_sales` joined to `dim_product`, `dim_hco`, and `dim_date`."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 13,
+            "width": 12,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "26cbc520",
+      "displayName": "Global Filters",
+      "layout": [
+        {
+          "widget": {
+            "name": "cf87a560",
+            "spec": {
+              "encodings": {
+                "fields": []
+              },
+              "version": 2,
+              "widgetType": "filter-single-select",
+              "frame": {
+                "showTitle": true
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_GLOBAL_FILTERS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}

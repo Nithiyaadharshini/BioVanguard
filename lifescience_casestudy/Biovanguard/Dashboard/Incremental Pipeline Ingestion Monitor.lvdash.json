@@ -1,0 +1,473 @@
+{
+  "datasets": [
+    {
+      "name": "etl_checks",
+      "displayName": "Pipeline Validation Checks (Notebook 07 Suite)",
+      "config": {
+        "version": "1.1",
+        "source": "lifescience_casestudy.gold.vw_pipeline_validation",
+        "dimensions": [
+          {
+            "name": "Check_Name",
+            "expr": "Check_Name",
+            "displayName": "Check"
+          },
+          {
+            "name": "Check_Value",
+            "expr": "Check_Value",
+            "displayName": "Result"
+          }
+        ]
+      }
+    },
+    {
+      "name": "etl_control",
+      "displayName": "Pipeline Load Control (Gold ETL Runs)",
+      "config": {
+        "version": "1.1",
+        "source": "lifescience_casestudy.gold.etl_load_control",
+        "dimensions": [
+          {
+            "name": "Load_Timestamp",
+            "expr": "Load_Timestamp",
+            "displayName": "Load Timestamp"
+          },
+          {
+            "name": "Source_Object",
+            "expr": "Source_Object",
+            "displayName": "Source Object"
+          },
+          {
+            "name": "Target_Object",
+            "expr": "Target_Object",
+            "displayName": "Target Object"
+          },
+          {
+            "name": "Source_Max_Date",
+            "expr": "Source_Max_Date",
+            "displayName": "Source Max Date"
+          },
+          {
+            "name": "Status",
+            "expr": "Status"
+          },
+          {
+            "name": "Run_Note",
+            "expr": "Run_Note",
+            "displayName": "Run Note"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Rows_Read",
+            "expr": "SUM(Rows_Read)",
+            "displayName": "Rows Read"
+          },
+          {
+            "name": "Rows_Inserted",
+            "expr": "SUM(Rows_Inserted)",
+            "displayName": "Rows Inserted"
+          },
+          {
+            "name": "Final_Row_Count",
+            "expr": "SUM(Final_Row_Count)",
+            "displayName": "Final Row Count"
+          },
+          {
+            "name": "Total_Runs",
+            "expr": "COUNT(1)",
+            "displayName": "Total Pipeline Runs"
+          },
+          {
+            "name": "Latest_Final_Row_Count",
+            "expr": "MAX_BY(Final_Row_Count, Load_Timestamp)",
+            "displayName": "Latest Final Row Count",
+            "comment": "Final row count of the most recent pipeline run (by load timestamp)"
+          }
+        ]
+      }
+    }
+  ],
+  "pages": [
+    {
+      "name": "0fe43224",
+      "displayName": "Page 1",
+      "layout": [
+        {
+          "widget": {
+            "name": "kpi_runs",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "etl_control",
+                  "fields": [
+                    {
+                      "name": "measure(Total_Runs)",
+                      "expression": "MEASURE(`Total_Runs`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Total Pipeline Runs"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(Total_Runs)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_inserted",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "etl_control",
+                  "fields": [
+                    {
+                      "name": "measure(Rows_Inserted)",
+                      "expression": "MEASURE(`Rows_Inserted`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Total Rows Inserted"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(Rows_Inserted)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 0,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_latest_final",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "etl_control",
+                  "fields": [
+                    {
+                      "name": "measure(Latest_Final_Row_Count)",
+                      "expression": "MEASURE(`Latest_Final_Row_Count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Latest Final Row Count"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(Latest_Final_Row_Count)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 0,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "rows_read_inserted",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "etl_control",
+                  "fields": [
+                    {
+                      "name": "Load_Timestamp",
+                      "expression": "`Load_Timestamp`"
+                    },
+                    {
+                      "name": "measure(Rows_Read)",
+                      "expression": "MEASURE(`Rows_Read`)"
+                    },
+                    {
+                      "name": "measure(Rows_Inserted)",
+                      "expression": "MEASURE(`Rows_Inserted`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Rows Read vs Rows Inserted per Pipeline Run"
+              },
+              "version": 3,
+              "mark": {
+                "layout": "group"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Load_Timestamp",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fields": [
+                    {
+                      "fieldName": "measure(Rows_Read)"
+                    },
+                    {
+                      "fieldName": "measure(Rows_Inserted)"
+                    }
+                  ],
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 8,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "merge_note",
+            "multilineTextboxSpec": {
+              "lines": [
+                "### Incremental Load Mechanism\n",
+                "Each run builds the batch in memory, lands it into a full-overwrite staging table (`gold.stg_fact_daily_commercial_sales`), then **MERGEs** into `gold.fact_daily_commercial_sales` on the SHA-256 `Fact_Business_Key` (insert-only, `whenNotMatchedInsertAll`; duplicate keys in a staged batch are rejected). Every run — including idempotent re-runs — is logged to `gold.etl_load_control` with rows read/inserted, final row count, source watermark, status, and run note. **Test period:** May 2026 (gold fact: 200 daily records, May 1–16, 2026)."
+              ]
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 2,
+            "width": 4,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "run_history",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "etl_control",
+                  "fields": [
+                    {
+                      "name": "Load_Timestamp",
+                      "expression": "`Load_Timestamp`"
+                    },
+                    {
+                      "name": "Source_Object",
+                      "expression": "`Source_Object`"
+                    },
+                    {
+                      "name": "Target_Object",
+                      "expression": "`Target_Object`"
+                    },
+                    {
+                      "name": "Source_Max_Date",
+                      "expression": "`Source_Max_Date`"
+                    },
+                    {
+                      "name": "measure(Rows_Read)",
+                      "expression": "MEASURE(`Rows_Read`)"
+                    },
+                    {
+                      "name": "measure(Rows_Inserted)",
+                      "expression": "MEASURE(`Rows_Inserted`)"
+                    },
+                    {
+                      "name": "measure(Final_Row_Count)",
+                      "expression": "MEASURE(`Final_Row_Count`)"
+                    },
+                    {
+                      "name": "Status",
+                      "expression": "`Status`"
+                    },
+                    {
+                      "name": "Run_Note",
+                      "expression": "`Run_Note`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Pipeline Run History"
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "Load_Timestamp"
+                  },
+                  {
+                    "fieldName": "Source_Object"
+                  },
+                  {
+                    "fieldName": "Target_Object"
+                  },
+                  {
+                    "fieldName": "Source_Max_Date"
+                  },
+                  {
+                    "fieldName": "measure(Rows_Read)"
+                  },
+                  {
+                    "fieldName": "measure(Rows_Inserted)"
+                  },
+                  {
+                    "fieldName": "measure(Final_Row_Count)"
+                  },
+                  {
+                    "fieldName": "Status"
+                  },
+                  {
+                    "fieldName": "Run_Note"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 7,
+            "width": 12,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "checks_table",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "etl_checks",
+                  "fields": [
+                    {
+                      "name": "Check_Name",
+                      "expression": "`Check_Name`"
+                    },
+                    {
+                      "name": "Check_Value",
+                      "expression": "`Check_Value`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Pipeline Validation Checks (RCT / RRC / DRC / CLC / STRAT / REF_INT)"
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "Check_Name"
+                  },
+                  {
+                    "fieldName": "Check_Value"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 13,
+            "width": 12,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}
