@@ -1,0 +1,26 @@
+# Operating System files
+.DS_Store
+Thumbs.db
+
+# Python & Jupyter execution artifacts
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+env/
+
+# Databricks & Local Metadata
+.databricks/
+.idea/
+.vscode/
+
+# Environment variables & secrets
+.env
+*.pem
+credentials.json
+
+# Large datasets & Raw drop zones
+data/raw/
+*.parquet
+*.csv
+!data/sample/*.csv
