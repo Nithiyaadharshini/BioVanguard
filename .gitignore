@@ -1,3 +1,5 @@
+# BioVanguard repository hygiene — keep credentials and raw data out of Git
+
 # Operating System files
 .DS_Store
 Thumbs.db
